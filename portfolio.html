@@ -103,7 +103,7 @@
 <div id="door-overlay">
   <div class="door door-left"></div>
   <button id="enter-btn" aria-label="Open Portfolio">
-    <span class="brand">RK.AI</span>
+    <span class="brand">Portfolio</span>
     <span class="action">Click to Open</span>
   </button>
   <div class="door door-right"></div>
@@ -112,7 +112,7 @@
 <canvas id="bg"></canvas>
 
 <nav>
-  <span class="logo">RK.AI</span>
+  <span class="logo">Portfolio</span>
   <div><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
 </nav>
 
@@ -123,16 +123,18 @@
     <div class="role" id="typed">Data Scientist with AI &amp; ML</div>
     <p class="sub">Passionate about Data Science, AI-ML, Robotics, and building real-world predictive and Full Stack applications.</p>
     <div>
-      <a class="btn btn-main" href="mailto:radhikakatkar39@gmail.com">Email Me</a> 
+      <a class="btn btn-alt" href="mailto:radhikakatkar39@gmail.com" target="_blank">Email Me</a> 
       <a class="btn btn-alt" href="https://www.linkedin.com/in/radhika-katkar-597842327/" target="_blank">LinkedIn</a>
       <a class="btn btn-alt" href="https://github.com/radhika-katkar-1213" target="_blank">GitHub</a>
-      <a class="btn btn-alt" href="https://www.instagram.com/its_rk_1213/" target="_blank">Instagram</a>
+      <a class="btn btn-alt" href="https://www.instagram.com/radhikakatkar1213/" target="_blank">Instagram</a>
+      <a class="btn btn-alt" href="https://www.behance.net/radhikakatkar1213" target="_blank">Behance</a>
     </div>
   </div>
 </header>
 
 <div id="about" class="box">
   <h2>About Me</h2>
+  <img src="C:\Users\Dell\Pictures\rk.jpg" alt="Radhika Katkar" style="width:200px;height:200px;border-radius:50%;">
   <div class="card"><p>Hi, I'm Radhika. I am a Bachelor of Computer Science (BCS) 3rd year student from Pandharpur. I am passionate about Data Science, AI-ML, and Web Development—currently learning Full Stack Development and building real projects.</p></div>
 </div>
 
@@ -182,8 +184,8 @@ function openDoors() {
 enterBtn.addEventListener("click", openDoors);
 
 // Typing Effect
-const roles=["Data Scientist with AI & ML","AI-ML Enthusiast"];
-let r=0,c=0,del=false,el=document.getElementById("typed");
+const roles=["Data Science with AI & ML"];
+let r=1,c=1,del=false,el=document.getElementById("typed");
 setInterval(()=>{el.textContent=roles[r].slice(0,del?c--:c++);if(!del&&c>roles[r].length)del=true;else if(del&&c<0){del=false;c=0;r=(r+1)%roles.length;}},90);
 
 // Particle Background
@@ -194,3 +196,4 @@ const pts=Array.from({length:55},()=>({x:Math.random()*cv.width,y:Math.random()*
 </script>
 </body>
 </html>
+
