@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do List | Radhika Katkar</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#070b14;color:#f1f5f9;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+  #bg{position:fixed;inset:0;z-index:-1}
+  nav{width:100%;padding:14px 8%;display:flex;justify-content:space-between;align-items:center;background:rgba(7,11,20,.9);border-bottom:1px solid #1e293b}
+  .logo{font-weight:700;color:#00f5d4;font-size:1.2rem}
+  nav a{color:#00f5d4;text-decoration:none;font-weight:600;font-size:.95rem}
+  .app{width:92%;max-width:520px;margin:60px auto;background:rgba(17,25,40,.85);backdrop-filter:blur(10px);border:1px solid #1e293b;border-radius:16px;padding:28px;box-shadow:0 12px 30px rgba(0,0,0,.45);animation:fadeUp .8s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  h1{text-align:center;color:#00f5d4;font-size:1.7rem;margin-bottom:6px}
+  .sub{text-align:center;color:#94a3b8;font-size:.9rem;margin-bottom:20px}
+  .input-row{display:flex;gap:10px;margin-bottom:20px}
+  input{flex:1;padding:12px 14px;border-radius:8px;border:1px solid #1e293b;background:#0b1220;color:#f1f5f9;outline:none}
+  input:focus{border-color:#00f5d4}
+  button{padding:12px 18px;border:none;border-radius:8px;background:#00f5d4;color:#070b14;font-weight:700;cursor:pointer;transition:.25s}
+  button:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(0,245,212,.35)}
+  ul{list-style:none}
+  li{display:flex;justify-content:space-between;align-items:center;background:#0b1220;border:1px solid #1e293b;padding:12px 14px;border-radius:10px;margin-bottom:10px;transition:.25s}
+  li:hover{border-color:#00f5d4}
+  li.done span{text-decoration:line-through;color:#64748b}
+  li span{cursor:pointer;flex:1}
+  .del{background:rgba(239,68,68,.15);color:#f87171;padding:6px 10px;font-size:.82rem}
+  .del:hover{background:#ef4444;color:#fff;box-shadow:none}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<nav><span class="logo">RK.AI</span><a href="index.html">← Back to Portfolio</a></nav>
+<div class="app">
+  <h1>AI Task Manager</h1>
+  <p class="sub">Persistent To-Do List with LocalStorage</p>
+  <div class="input-row">
+    <input id="inp" type="text" placeholder="Add a new ML or coding task..." onkeypress="if(event.key==='Enter')addTask()">
+    <button onclick="addTask()">Add</button>
+  </div>
+  <ul id="list"></ul>
+</div>
+<script>
+let tasks=JSON.parse(localStorage.getItem("rk_tasks")||"[]");
+function render(){const ul=document.getElementById("list");ul.innerHTML="";tasks.forEach((t,i)=>{ul.innerHTML+=`<li class="${t.done?'done':''}"><span onclick="toggle(${i})">${t.text}</span><button class="del" onclick="delTask(${i})">Delete</button></li>`;});localStorage.setItem("rk_tasks",JSON.stringify(tasks));}
+function addTask(){const inp=document.getElementById("inp");if(!inp.value.trim())return;tasks.push({text:inp.value.trim(),done:false});inp.value="";render();}
+function toggle(i){tasks[i].done=!tasks[i].done;render();}
+function delTask(i){tasks.splice(i,1);render();}
+render();
+const cv=document.getElementById("bg"),ctx=cv.getContext("2d");
+const rs=()=>{cv.width=innerWidth;cv.height=innerHeight};rs();onresize=rs;
+const pts=Array.from({length:45},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6}));
+(function draw(){ctx.clearRect(0,0,cv.width,cv.height);pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;ctx.fillStyle="#00f5d4";ctx.fillRect(p.x,p.y,2.5,2.5);for(let j=i+1;j<pts.length;j++){let d=Math.hypot(p.x-pts[j].x,p.y-pts[j].y);if(d<120){ctx.strokeStyle=`rgba(0,245,212,${1-d/120})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke();}}});requestAnimationFrame(draw)})();
+</script>
+</body>
+</html>

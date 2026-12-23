@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radhika Katkar | Data Scientist with AI & ML</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;scroll-behavior:smooth}
+  body{background:#070b14;color:#f1f5f9;line-height:1.6;overflow-x:hidden}
+  body.locked{overflow:hidden}
+  #bg{position:fixed;inset:0;z-index:-1}
+
+  /* 3D Double Door Overlay */
+  #door-overlay{
+    position:fixed;inset:0;z-index:9999;display:flex;
+    perspective:1600px;overflow:hidden;
+  }
+  .door{
+    width:50%;height:100%;
+    background:radial-gradient(circle at center,#0f172a 0%,#050811 100%);
+    transition:transform 1.3s cubic-bezier(0.77,0,0.175,1);
+    position:relative;display:flex;align-items:center;
+    box-shadow:inset 0 0 60px rgba(0,245,212,0.08);
+  }
+  .door-left{
+    transform-origin:left center;
+    border-right:2px solid #00f5d4;
+    justify-content:flex-end;
+  }
+  .door-right{
+    transform-origin:right center;
+    border-left:2px solid #00f5d4;
+    justify-content:flex-start;
+  }
+  /* Decorative cyber lines on doors */
+  .door::before{
+    content:'';position:absolute;top:15%;bottom:15%;width:2px;
+    background:linear-gradient(to bottom,transparent,#00f5d4,transparent);
+    opacity:0.4;
+  }
+  .door-left::before{right:24px}
+  .door-right::before{left:24px}
+
+  /* Open State */
+  #door-overlay.open{pointer-events:none}
+  #door-overlay.open .door-left{transform:rotateY(-105deg)}
+  #door-overlay.open .door-right{transform:rotateY(105deg)}
+
+  /* Center Lock / Enter Button */
+  #enter-btn{
+    position:absolute;top:50%;left:50%;
+    transform:translate(-50%,-50%);z-index:10000;
+    width:170px;height:170px;border-radius:50%;
+    background:#070b14;border:2px solid #00f5d4;
+    color:#00f5d4;cursor:pointer;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    box-shadow:0 0 30px rgba(0,245,212,0.35),inset 0 0 20px rgba(0,245,212,0.15);
+    transition:all 0.4s ease;
+  }
+  #enter-btn:hover{
+    transform:translate(-50%,-50%) scale(1.07);
+    box-shadow:0 0 45px rgba(0,245,212,0.65),inset 0 0 25px rgba(0,245,212,0.3);
+    background:#0c1424;
+  }
+  #enter-btn .brand{font-size:1.4rem;font-weight:800;letter-spacing:2px;color:#f8fafc}
+  #enter-btn .action{font-size:0.78rem;letter-spacing:1.5px;margin-top:6px;text-transform:uppercase;color:#00f5d4}
+  #door-overlay.open #enter-btn{
+    opacity:0;transform:translate(-50%,-50%) scale(0.6);pointer-events:none;
+  }
+
+  /* Main Portfolio Styles */
+  nav{position:fixed;top:0;width:100%;padding:14px 8%;display:flex;justify-content:space-between;background:rgba(7,11,20,.9);border-bottom:1px solid #1e293b;z-index:10}
+  .logo{font-weight:700;color:#00f5d4;font-size:1.2rem}
+  nav a{color:#94a3b8;text-decoration:none;margin-left:18px;font-size:.95rem}
+  nav a:hover{color:#00f5d4}
+  header{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 20px 30px}
+  .hero-content{opacity:0;transform:scale(0.95);transition:all 1s ease 0.4s}
+  body.entered .hero-content{opacity:1;transform:scale(1)}
+  .pill{display:inline-block;background:rgba(0,245,212,.1);border:1px solid #00f5d4;color:#00f5d4;padding:6px 16px;border-radius:20px;font-size:.85rem;margin-bottom:14px}
+  h1{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:8px}
+  .role{font-size:clamp(1.2rem,3vw,1.7rem);color:#00f5d4;font-weight:600;min-height:2.2rem;margin-bottom:14px}
+  .sub{max-width:600px;color:#94a3b8;margin:0 auto 24px}
+  .btn{display:inline-block;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:600;margin:6px;transition:.3s}
+  .btn-main{background:#00f5d4;color:#070b14}
+  .btn-alt{border:1px solid #00f5d4;color:#f1f5f9}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,245,212,.3)}
+  .box{max-width:960px;margin:0 auto;padding:60px 20px}
+  h2{text-align:center;font-size:1.8rem;margin-bottom:24px;color:#00f5d4}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:rgba(17,25,40,.85);border:1px solid #1e293b;border-radius:14px;padding:22px;transition:.3s}
+  .card:hover{transform:translateY(-5px);border-color:#00f5d4}
+  .card h3{margin-bottom:8px;color:#f8fafc}
+  .card p{color:#94a3b8;font-size:.95rem;margin-bottom:12px}
+  .card a{color:#00f5d4;font-weight:600;text-decoration:none}
+  .tag{display:inline-block;background:#1e293b;color:#e2e8f0;padding:6px 12px;border-radius:6px;margin:4px;font-size:.88rem;transition:.2s}
+  .tag:hover{background:#00f5d4;color:#070b14}
+  footer{text-align:center;padding:28px;border-top:1px solid #1e293b;color:#94a3b8;font-size:.9rem}
+</style>
+</head>
+<body class="locked">
+
+<!-- Double Door Entrance -->
+<div id="door-overlay">
+  <div class="door door-left"></div>
+  <button id="enter-btn" aria-label="Open Portfolio">
+    <span class="brand">RK.AI</span>
+    <span class="action">Click to Open</span>
+  </button>
+  <div class="door door-right"></div>
+</div>
+
+<canvas id="bg"></canvas>
+
+<nav>
+  <span class="logo">RK.AI</span>
+  <div><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header>
+  <div class="hero-content">
+    <span class="pill">BCS III Student • Pandharpur, Maharashtra - 413304</span>
+    <h1>Radhika Santosh Katkar</h1>
+    <div class="role" id="typed">Data Scientist with AI &amp; ML</div>
+    <p class="sub">Passionate about Data Science, AI-ML, Robotics, and building real-world predictive and Full Stack applications.</p>
+    <div>
+      <a class="btn btn-main" href="mailto:radhikakatkar39@gmail.com">Email Me</a> 
+      <a class="btn btn-alt" href="https://www.linkedin.com/in/radhika-katkar-597842327/" target="_blank">LinkedIn</a>
+      <a class="btn btn-alt" href="https://github.com/radhika-katkar-1213" target="_blank">GitHub</a>
+      <a class="btn btn-alt" href="https://www.instagram.com/its_rk_1213/" target="_blank">Instagram</a>
+    </div>
+  </div>
+</header>
+
+<div id="about" class="box">
+  <h2>About Me</h2>
+  <div class="card"><p>Hi, I'm Radhika. I am a Bachelor of Computer Science (BCS) 3rd year student from Pandharpur. I am passionate about Data Science, AI-ML, and Web Development—currently learning Full Stack Development and building real projects.</p></div>
+</div>
+
+<div id="skills" class="box">
+  <h2>Skills</h2>
+  <div class="card">
+    <span class="tag">Python</span><span class="tag">C++</span><span class="tag">Java</span><span class="tag">HTML</span>
+    <span class="tag">CSS</span><span class="tag">MySQL</span><span class="tag">Statistics</span><span class="tag">Angular.js</span>
+    <span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Machine Learning</span><span class="tag">PHP</span>
+    <span class="tag">Data Structure</span><span class="tag">C#</span><span class="tag">MS Excel</span><span class="tag">Power BI</span>
+  </div>
+</div>
+
+<div id="projects" class="box">
+  <h2>Projects</h2>
+  <div class="grid">
+    <div class="card"><h3>1. Animated AI &amp; ML Portfolio</h3><p>Responsive interactive portfolio built with HTML, CSS &amp; JavaScript.</p><a href="D:\ProjectFile\Project2\portfolio.html">Live Demo →</a></div>
+    <div class="card"><h3>2. To-Do List App</h3><p>Task manager with Add, Delete &amp; LocalStorage using JavaScript.</p><a href="todo2.html">todo.html →</a></div>
+    <div class="card"><h3>3. Weather App</h3><p>Live weather tracker using OpenWeather API showing temp, city &amp; condition.</p><a href="weather2.html">weather.html →</a></div>
+  </div>
+</div>
+
+<div id="contact" class="box">
+  <h2>Education &amp; Contact</h2>
+  <div class="grid">
+    <div class="card"><h3>Bachelor of Computer Science (BCS) - III Year</h3><p>Currently Pursuing | Pandharpur, Maharashtra - 413304</p></div>
+    <div class="card"><p><b>Email:</b> radhikakatkar39@gmail.com</p><p><b>LinkedIn:</b> <a href="https://linkedin.com" target="_blank">https://linkedin.com</a></p></div>
+  </div>
+</div>
+
+<footer>Made by : Radhika Katkar | 2026</footer>
+
+<script>
+// Door Open Logic
+const doorOverlay = document.getElementById("door-overlay");
+const enterBtn = document.getElementById("enter-btn");
+
+function openDoors() {
+  doorOverlay.classList.add("open");
+  document.body.classList.remove("locked");
+  document.body.classList.add("entered");
+  setTimeout(() => {
+    doorOverlay.style.display = "none";
+  }, 1350);
+}
+
+enterBtn.addEventListener("click", openDoors);
+
+// Typing Effect
+const roles=["Data Scientist with AI & ML","AI-ML Enthusiast"];
+let r=0,c=0,del=false,el=document.getElementById("typed");
+setInterval(()=>{el.textContent=roles[r].slice(0,del?c--:c++);if(!del&&c>roles[r].length)del=true;else if(del&&c<0){del=false;c=0;r=(r+1)%roles.length;}},90);
+
+// Particle Background
+const cv=document.getElementById("bg"),ctx=cv.getContext("2d");
+const rs=()=>{cv.width=innerWidth;cv.height=innerHeight};rs();onresize=rs;
+const pts=Array.from({length:55},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.7,vy:(Math.random()-.5)*.7}));
+(function draw(){ctx.clearRect(0,0,cv.width,cv.height);pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;ctx.fillStyle="#00f5d4";ctx.fillRect(p.x,p.y,2.5,2.5);for(let j=i+1;j<pts.length;j++){let d=Math.hypot(p.x-pts[j].x,p.y-pts[j].y);if(d<120){ctx.strokeStyle=`rgba(0,245,212,${1-d/120})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke();}}});requestAnimationFrame(draw)})();
+</script>
+</body>
+</html>
